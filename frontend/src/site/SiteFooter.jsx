@@ -14,7 +14,7 @@ export default function SiteFooter() {
             </span>
           </a>
           <p>
-            Built by <a href={AUTHOR_URL}>Vedsai Vangapandu</a>. A portfolio project with synthetic data.
+            Built by <a href={AUTHOR_URL}>ved-cmpt</a>. A portfolio project with synthetic data.
           </p>
         </div>
         <nav aria-label="Footer" className="site-footer-links">
