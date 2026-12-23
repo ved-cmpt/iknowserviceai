@@ -191,7 +191,7 @@ Then this report: `docs: autopilot run 05 report and handoff`. Run `git log --on
 ### Also
 
 - **Close Dependabot PRs #1 to #4** by hand. They are major-style base image bumps that the new configuration holds back.
-- **License:** MIT, copyright Vedsai Vangapandu, 2026. You can change it.
+- **License:** MIT, copyright ved-cmpt, 2026. You can change it.
 - **Portfolio notes:** read `.portfolio/PORTFOLIO_NOTES.md`, which is not tracked. It still says "deploying". The last question there is one only you can answer.
 - **After Run 06:** make the repository public, and tag `v1.0.0`.
 - **Optional:** Neon on 17, to match CI, means a new Neon project and rerunning `deploy/neon/provision.py`.
