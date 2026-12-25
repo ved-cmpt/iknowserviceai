@@ -18,7 +18,7 @@ Deployment status: live at https://iknowserviceai.onrender.com, on Render and Ne
 | 8 Staff and admin frontend, E2E | DONE | `src/tests/support.test.jsx`, `admin.test.jsx`; `e2e/tests/`: 28 tests, 38 axe checks; screenshots in `assets/screenshots/` | None |
 | 9 Quality and evaluation | DONE | `docs/EVALUATION.md`, `backend/eval/`, `tests/test_eval_regression.py`. Sensitive hold recall 100% on a tuned fixture; 0 invented citations kept | A held-out set, and scoring reply quality, are future work |
 | 10 GitHub, CI, deployment | DONE | CI confirmed on GitHub. Live site verified in Run 06: `e2e/verify-live.mjs` 54 of 54, browser subset 21 and 7 passed, data survives a redeploy, cold start 32.2 s. See `docs/DEPLOYMENT.md` | Testing the limiter from a second network |
-| 12 Redesign and website (Run 07) | DONE | ADR-062 to ADR-067, `docs/IMPLEMENTATION_STATUS.md`, `e2e/tests/website.spec.js`, `viewports.spec.js`, Lighthouse | None |
+| 12 Redesign and website (Run 07) | DONE | ADR-062 to ADR-067, `e2e/tests/website.spec.js`, `viewports.spec.js`, Lighthouse | None |
 | 11 Portfolio packaging | DONE | Redesign (ADR-056), `README.md`, `CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/DEMO.md`, `docs/RUNBOOK.md`, `LICENSE`, screenshots, video, tag `v1.0.0` | None |
 
 **Live Gemini:** the owner's adapter smoke test passed after Run 02. In Run 04, a 10-case sample ran through the real orchestrator, using 11 of the 12 allowed calls, with no failures. Results are in `docs/EVALUATION.md`. In Run 05, the running app in `AI_MODE=gemini` handled 2 requests through its HTTP endpoints, using at most 3 calls.
@@ -38,14 +38,14 @@ Current blockers: none.
 - **Checkpoint 31, website data snapshot: DONE.** ADR-064. `scripts/landing_snapshot.py` and `--check`, `backend/tests/test_landing_snapshot.py` (7 passed), and a CI step after the backend tests.
 - **Checkpoint 32, public website: DONE.** ADR-065. Every section, the hero replay and four demo tabs from the snapshot, deep links into the app as a demo person. Frontend 286 passed. Browser: website, demo-tab, deep-link and redirect tests passed on the dev stack, with axe on the page in both themes.
 - **Checkpoint 33, app shell and screens: DONE.** ADR-066. Frontend 298 passed, lint clean. Dev browser suite: 60 passed, every axe check 0 findings in both themes at 1440 and 375 px.
-- **Checkpoint 35, release: DONE, except what follows the merge.** README, live screenshots, demo video (103 s), changelog, release notes. Live, before PR 3 deployed: `verify-live.mjs` 54 of 54, browser smoke subset 10 passed, Lighthouse 100 performance on both presets. The tag and the post-merge checks are in the tag's annotation and the Run 07 report's last section.
-- **Checkpoint 34, tests, accessibility, performance and review: DONE.** ADR-067. Every screen at 768 and 1280 px as well, a motion check, website checks in the production suite. Local Lighthouse on the production image, median of 3: mobile and desktop 100 for performance, accessibility, best practices and SEO, CLS 0, 186 KiB. Design review of 64 captures, both themes, 1440 and 375 px, findings in `docs/IMPLEMENTATION_STATUS.md`.
+- **Checkpoint 35, release: DONE, except what follows the merge.** README, live screenshots, demo video (103 s), changelog, release notes. Live, before PR 3 deployed: `verify-live.mjs` 54 of 54, browser smoke subset 10 passed, Lighthouse 100 performance on both presets. The tag and the post-merge checks are in the tag's annotation.
+- **Checkpoint 34, tests, accessibility, performance and review: DONE.** ADR-067. Every screen at 768 and 1280 px as well, a motion check, website checks in the production suite. Local Lighthouse on the production image, median of 3: mobile and desktop 100 for performance, accessibility, best practices and SEO, CLS 0, 186 KiB. Design review of 64 captures, both themes, 1440 and 375 px.
 
 ## Run 06 progress
 
-- **Checkpoint 26, live verification: DONE, with one check not possible.** `TRUSTED_PROXY_HOPS=1` was wrong, and the limiter was unreliable. Fixed with `3`, from a measurement (ADR-061). Results are in `docs/DEPLOYMENT.md` and `docs/IMPLEMENTATION_STATUS.md`. A second network was not available.
+- **Checkpoint 26, live verification: DONE, with one check not possible.** `TRUSTED_PROXY_HOPS=1` was wrong, and the limiter was unreliable. Fixed with `3`, from a measurement (ADR-061). Results are in `docs/DEPLOYMENT.md`. A second network was not available.
 - **Checkpoint 27, live demo docs: DONE.**
-- **Checkpoint 28, release readiness: DONE.** See `docs/IMPLEMENTATION_STATUS.md`.
+- **Checkpoint 28, release readiness: DONE.**
 
 ## Run 05 progress
 
