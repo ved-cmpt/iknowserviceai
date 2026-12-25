@@ -1,12 +1,12 @@
 # Architecture decisions
 
-Each entry records context, alternatives, the decision and its trade-offs. ADR-001 to ADR-004 come from the blueprint.
+Each entry records context, alternatives, the decision and its trade-offs. ADR-001 to ADR-004 come from the blueprint: the original build specification, which is not part of this repository.
 
 ## ADR-000: Documentation file mapping
 
-- **Context:** The blueprint names `docs/PROGRESS.md`, `docs/HANDOFF.md` and `docs/ADR.md`. The chunk prompt specifies a different set of persistent docs.
+- **Context:** The blueprint names `docs/PROGRESS.md`, `docs/HANDOFF.md` and `docs/ADR.md`. The build plan specifies a different set of persistent docs.
 - **Alternatives:** Keep the blueprint names, or maintain both sets.
-- **Decision:** `PROGRESS.md` maps to `IMPLEMENTATION_STATUS.md`, `HANDOFF.md` maps to `NEXT_AGENT_PROMPT.md` and `ADR.md` maps to `ARCHITECTURE_DECISIONS.md`.
+- **Decision:** `PROGRESS.md` maps to `IMPLEMENTATION_STATUS.md` and `ADR.md` maps to `ARCHITECTURE_DECISIONS.md`. `HANDOFF.md` is not kept.
 - **Trade-offs:** Blueprint references need translating, but there is one set of docs to keep accurate.
 
 ## ADR-001: Modular monolith
@@ -140,7 +140,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 
 ## ADR-019: Browse versus blank search on `GET /knowledge`
 
-- **Context:** The run prompt says an empty query returns an empty list, while the blueprint and the UI need to list articles.
+- **Context:** The run plan says an empty query returns an empty list, while the blueprint and the UI need to list articles.
 - **Alternatives:** Treat blank as browse, or add a separate browse endpoint.
 - **Decision:** With `q` omitted, the endpoint browses published articles. With `q` present but blank, it returns an empty list. The UI omits `q` when the search box is empty.
 - **Trade-offs:** A small distinction for API clients to know, documented in `docs/API.md`.
@@ -171,7 +171,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 - **Context:** Chunk 1 requires verifying login in a real browser. Committed end-to-end tests belong to Phase 8.
 - **Alternatives:** Add Playwright to the project now, which would also download browsers.
 - **Decision:** Run a throwaway `playwright-core` script against the Microsoft Edge already installed with Windows, from a git-ignored folder that was deleted afterwards.
-- **Trade-offs:** No browsers downloaded and no new project dependency, but the check cannot be rerun until Phase 8 adds a proper suite. Results are recorded in `docs/RUN_REPORTS/RUN_01.md`.
+- **Trade-offs:** No browsers downloaded and no new project dependency, but the check cannot be rerun until Phase 8 adds a proper suite.
 
 ## ADR-024: Query-focused snippets with `ts_headline` (supersedes ADR-017 for searches)
 
@@ -203,7 +203,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 
 ## ADR-028: Requesters get one generic analysis failure code
 
-- **Context:** The run prompt specifies a 503 body with `error.code` and also says a USER never sees raw error codes.
+- **Context:** The run plan specifies a 503 body with `error.code` and also says a USER never sees raw error codes.
 - **Alternatives:** Return `AI_*` codes to everyone, or hide the code from everyone.
 - **Decision:** Staff receive the specific code (`AI_TIMEOUT`, `AI_RATE_LIMITED`, `AI_UNAVAILABLE`, `AI_INVALID_OUTPUT`, `AI_AUTH`). A USER receives `ANALYSIS_FAILED`. Both receive `retryable` and `attempts_remaining`. `retryable` is false when no attempts remain. The analyze response has the same shape as `GET /requests/{id}` for that role, so one serializer decides what each role sees. `redacted_input` is returned to nobody.
 - **Trade-offs:** A requester cannot tell a timeout from a key problem, and does not need to. The frontend must branch on status and `retryable`, not on the code.
@@ -215,11 +215,11 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 - **Decision:** Use `interactions.create` with `store=False`, `automatic_continuation=False`, temperature 0, capped output, `thinking_level` from `AI_THINKING_LEVEL` and a hand-written JSON schema. The model is `gemini-3.5-flash-lite`, set through `GEMINI_MODEL`. It appears in the account's model list and the pricing page lists it as free of charge. The default thinking level is `low`, because the docs list it for every current Flash model, while `minimal` is rejected by some of them.
 - **Why retries are configured oddly:** Measured with a fake HTTP transport, the SDK sends 2 requests on a 429 or 5xx even with `attempts=1`. Its default is 5. `HttpRetryOptions(attempts=1, http_status_codes=[599])` gives exactly one request per attempt, so `GeminiAgent` alone decides on the single retry. `tests/test_gemini_agent.py` runs the real SDK against a fake transport to pin this, so an SDK upgrade that changes it fails a test.
 - **Trade-offs:** The schema duplicates `TriageResult` by hand, but it avoids sending `$defs` and `additionalProperties`, whose support could not be tested within the live call budget. `TriageResult` still validates everything. The retry setting depends on SDK behavior rather than a documented "no retries" option.
-- **Status: verified live by the owner after Run 02.** The agent's single attempt in Run 02 timed out at 20 seconds on both tries. The owner then re-ran the smoke test with a longer timeout, and it passed: `model=gemini-3.5-flash-lite http_requests=1 latency_ms=14878 tokens={'input': 625, 'output': 216, 'thought': 0, 'total': 841} outcome=pass`, with result `category=NETWORK priority=MEDIUM confidence=0.95 citations=1 risk_flags=[] review=False`. `AI_REQUEST_TIMEOUT_SECONDS` now defaults to 45, because one call at about 15 seconds left a 20-second limit little margin. This is one call, not a latency distribution. The docs also state that free-tier content may be used to improve Google's products, even though `store=False` opts out of interaction storage, so only redacted text should ever be sent, and real personal data should not be used on this tier.
+- **Status: verified live by the owner after Run 02.** The single attempt in Run 02 timed out at 20 seconds on both tries. The owner then re-ran the smoke test with a longer timeout, and it passed: `model=gemini-3.5-flash-lite http_requests=1 latency_ms=14878 tokens={'input': 625, 'output': 216, 'thought': 0, 'total': 841} outcome=pass`, with result `category=NETWORK priority=MEDIUM confidence=0.95 citations=1 risk_flags=[] review=False`. `AI_REQUEST_TIMEOUT_SECONDS` now defaults to 45, because one call at about 15 seconds left a 20-second limit little margin. This is one call, not a latency distribution. The docs also state that free-tier content may be used to improve Google's products, even though `store=False` opts out of interaction storage, so only redacted text should ever be sent, and real personal data should not be used on this tier.
 
 ## ADR-030: In-process sliding-window rate limiter
 
-- **Context:** Login and analyze need rate limits, and the run prompt rules out new infrastructure.
+- **Context:** Login and analyze need rate limits, and the run plan rules out new infrastructure.
 - **Alternatives:** Redis, which is the natural choice later; fixed windows, which allow bursts at window edges.
 - **Decision:** `core/rate_limit.py` keeps a deque of timestamps per key under a lock. Login is keyed on client IP and lowercased email, and every attempt counts, which also bounds Argon2 work. Analyze is keyed on user. Refused attempts are not recorded, so waiting always ends. Limits are configurable, and tests reset them between cases.
 - **Trade-offs:** Works for a single instance only: state is lost on restart and is not shared. `request.client.host` is used and `X-Forwarded-For` is deliberately not trusted, so a hosted deployment must configure proxy headers or every user shares one address. **Move to Redis before running more than one instance.** E2E suites that sign in often need `RATE_LIMIT_LOGIN_PER_MINUTE` raised.
@@ -228,7 +228,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 
 - **Context:** A request can be `TRIAGED` with a reply the requester can read. If staff escalate it because that reply looks wrong, the visibility rule, which depends only on `review_state`, would keep showing it.
 - **Alternatives:** Leave it visible until staff act; add a separate hide endpoint.
-- **Decision:** PATCH to `NEEDS_HUMAN_REVIEW` moves a `NOT_REQUIRED` suggestion to `PENDING_REVIEW`, so it is hidden and can go through the normal review. An `APPROVED` reply stays visible, because a person already approved it. This was not in the run prompt. It closes a gap in the same safety rule.
+- **Decision:** PATCH to `NEEDS_HUMAN_REVIEW` moves a `NOT_REQUIRED` suggestion to `PENDING_REVIEW`, so it is hidden and can go through the normal review. An `APPROVED` reply stays visible, because a person already approved it. This was not in the run plan. It closes a gap in the same safety rule.
 - **Trade-offs:** A requester can see a reply disappear. Feedback they already gave stays recorded.
 
 ## ADR-032: Mock agent citation rule
@@ -240,7 +240,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 
 ## ADR-033: Small API additions for the screens
 
-- **Context:** Blueprint section 8.1 and the run prompt need counts by status, and a "My requests" page. Staff can see every request, so the existing list could not show only their own. Fetching counts with one `limit=1` call per status would take 7 calls per page load.
+- **Context:** Blueprint section 8.1 and the run plan need counts by status, and a "My requests" page. Staff can see every request, so the existing list could not show only their own. Fetching counts with one `limit=1` call per status would take 7 calls per page load.
 - **Alternatives:** Seven list calls; filtering on the client, which breaks pagination.
 - **Decision:** Add `GET /requests/counts` and a `mine=true` filter on `GET /requests`. Both start from the same visibility query as the list, so they cannot widen what a user may see. For the admin screens, add `q` on `GET /admin/knowledge`, and `action`, `entity_type` and `actor_name` on `GET /admin/audit`. The run prompt allowed a client-side filter over the current page instead, but that silently misses matches on other pages.
 - **Trade-offs:** More API surface to keep tested and documented. `/admin/knowledge?q=` is a substring match, not the ranked full-text search, because admins look for an article they already know exists, in any status.
@@ -268,7 +268,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 
 ## ADR-037: Playwright runs in Docker through a compose profile
 
-- **Context:** The run prompt prefers the official image, if it works reliably here, over browsers installed under `node_modules`. The app expects `http://localhost:5173` calling `http://localhost:8000`, which is both its CORS allowlist and its API base URL, but inside a container those names point at the container itself.
+- **Context:** The run plan prefers the official image, if it works reliably here, over browsers installed under `node_modules`. The app expects `http://localhost:5173` calling `http://localhost:8000`, which is both its CORS allowlist and its API base URL, but inside a container those names point at the container itself.
 - **Alternatives:** Host-run Playwright with `PLAYWRIGHT_BROWSERS_PATH=0`; host networking, which needs a Docker Desktop setting; building the frontend with container host names and widening CORS, which would test a different configuration from the one people use.
 - **Decision:** An `e2e` service under a compose profile in `compose.e2e.yaml`, using `mcr.microsoft.com/playwright:v1.64.1-noble`, with `@playwright/test` pinned to the same version. Chromium starts with `--host-resolver-rules=MAP localhost:5173 frontend:5173,MAP localhost:8000 backend:8000`, so the page has the real origins and goes through real CORS. `e2e/run.mjs` is the single command, `npm --prefix e2e run e2e`. It starts the stack with high limits and `AI_MODE=mock` with an empty key, resets the data, runs the suite, resets again for screenshots, and always restores the default settings and fresh data. The suite runs against the Vite dev server with one worker, because the tests share a database.
 - **Analysis states in E2E:** `MOCK_AI_FAILURE_MODE` was not built. The analyzing and failed states are produced with `page.route`, which holds or fulfills the analyze response in the browser. This tests the UI's handling of a 503, while the backend failure paths stay covered by `tests/test_analyze.py`. No server code gained a test-only switch.
