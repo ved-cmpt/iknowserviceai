@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Each entry records context, alternatives, the decision and its trade-offs. ADR-001 to ADR-004 come from the blueprint.
+Each entry records context, alternatives, the decision and its trade-offs. ADR-001 to ADR-004 come from the blueprint: the original build specification, which is not part of this repository.
 
 ## ADR-000: Documentation file mapping
 
@@ -171,7 +171,7 @@ Each entry records context, alternatives, the decision and its trade-offs. ADR-0
 - **Context:** Chunk 1 requires verifying login in a real browser. Committed end-to-end tests belong to Phase 8.
 - **Alternatives:** Add Playwright to the project now, which would also download browsers.
 - **Decision:** Run a throwaway `playwright-core` script against the Microsoft Edge already installed with Windows, from a git-ignored folder that was deleted afterwards.
-- **Trade-offs:** No browsers downloaded and no new project dependency, but the check cannot be rerun until Phase 8 adds a proper suite. Results are recorded in `docs/IMPLEMENTATION_STATUS.md`.
+- **Trade-offs:** No browsers downloaded and no new project dependency, but the check cannot be rerun until Phase 8 adds a proper suite.
 
 ## ADR-024: Query-focused snippets with `ts_headline` (supersedes ADR-017 for searches)
 

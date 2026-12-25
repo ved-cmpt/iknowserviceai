@@ -14,7 +14,7 @@
 ## Quality
 
 - 906 backend and 300 frontend tests. Browser suites on the development stack and the production image, with axe in both themes at 375, 768, 1280 and 1440 px, and no findings.
-- Lighthouse for the website on the local production image: 100 for performance, accessibility, best practices and SEO, on mobile and desktop. The live site's numbers are in the Run 07 report.
+- Lighthouse for the website on the local production image: 100 for performance, accessibility, best practices and SEO, on mobile and desktop. The live site's numbers are in `docs/IMPLEMENTATION_STATUS.md`.
 - Measuring found two real problems, now fixed: animation dimmed text below contrast, and the hero shifted when its data arrived.
 
 ## Read this before relying on it

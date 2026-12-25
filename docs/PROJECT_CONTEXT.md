@@ -59,7 +59,7 @@ React, Vite, React Router, Vitest, Testing Library, Playwright, axe. Python 3.12
 
 ## Owner environment
 
-Windows 11, project at `C:\Users\User\Desktop\iknowserviceai` (not OneDrive-synced), PowerShell, Git 2.55, Node 24.18, npm 11.16, Python 3.12.10, uv 0.13.7, Docker Desktop 29.6 with Compose v5.3 on WSL2. No GitHub remote yet; the owner connects GitHub in a later chunk.
+Windows 11, project at `C:\Users\User\Desktop\iknowserviceai` (not OneDrive-synced), PowerShell, Git 2.55, Node 24.18, npm 11.16, Python 3.12.10, uv 0.13.7, Docker Desktop 29.6 with Compose v5.3 on WSL2. The remote is on GitHub.
 
 ## Related documents
 
