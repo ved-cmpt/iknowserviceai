@@ -155,6 +155,16 @@ export async function submitNewRequest(page, title, description) {
   await page.getByRole('button', { name: 'Submit request' }).click()
 }
 
+// Switching the theme fades colours where motion is allowed, and a colour measured halfway through
+// a fade is one nobody reads. Waits for every animation that ends; endless ones are left running.
+async function waitForMotionToEnd(page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((item) => item.playState !== 'running' || item.effect?.getComputedTiming().endTime === Infinity),
+  )
+}
+
 // Fails on any finding, in the light and the dark theme, and names them.
 export async function expectAccessible(page, name) {
   const describe = (item) =>
@@ -164,6 +174,7 @@ export async function expectAccessible(page, name) {
     await page.evaluate((value) => {
       document.documentElement.dataset.theme = value
     }, theme)
+    await waitForMotionToEnd(page)
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze()

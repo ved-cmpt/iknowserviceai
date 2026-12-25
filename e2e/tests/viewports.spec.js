@@ -79,9 +79,10 @@ test.describe('Motion', () => {
     await expect(pause).toBeVisible()
     await expect(replay.locator('[aria-current="step"]')).toBeVisible()
     await page.waitForTimeout(2500)
-    await expectAccessible(page, 'website while the hero plays')
+    // Paused partway through, so the check sees this moment of the replay and not a fade between steps.
     await pause.click()
     const step = await replay.locator('[aria-current="step"]').textContent()
+    await expectAccessible(page, 'website partway through the hero replay')
     await page.waitForTimeout(2500)
     expect(await replay.locator('[aria-current="step"]').textContent()).toBe(step)
   })
