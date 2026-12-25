@@ -14,7 +14,7 @@
 ## Quality
 
 - 906 backend and 300 frontend tests. Browser suites on the development stack and the production image, with axe in both themes at 375, 768, 1280 and 1440 px, and no findings.
-- Lighthouse for the website on the local production image: 100 for performance, accessibility, best practices and SEO, on mobile and desktop. The live site's numbers are in the Run 07 report.
+- Lighthouse for the website on the local production image: 100 for performance, accessibility, best practices and SEO, on mobile and desktop. The live site's numbers are in `docs/IMPLEMENTATION_STATUS.md`.
 - Measuring found two real problems, now fixed: animation dimmed text below contrast, and the hero shifted when its data arrived.
 
 ## Read this before relying on it
@@ -28,4 +28,4 @@ Nothing about the limits changed:
 
 ## Learn more
 
-[README](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/README.md) · [Brand](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/BRAND.md) · [Security](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/SECURITY.md) · [Evaluation](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/EVALUATION.md) · [Changelog](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/CHANGELOG.md) · [Run 07 report](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/RUN_REPORTS/RUN_07.md)
+[README](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/README.md) · [Brand](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/BRAND.md) · [Security](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/SECURITY.md) · [Evaluation](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/docs/EVALUATION.md) · [Changelog](https://github.com/ved-cmpt/iknowserviceai/blob/v1.1.0/CHANGELOG.md)

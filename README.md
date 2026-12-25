@@ -195,7 +195,7 @@ python scripts/landing_snapshot.py --check
 npm --prefix e2e run lighthouse
 ```
 
-**Latest results, for `v1.1.0`:** 906 backend and 300 frontend tests passed. The browser suites passed 67 tests on the development stack and 81 on the production image, and 190 axe checks there had no findings. Lighthouse on the production image scored 100 for performance, accessibility, best practices and SEO, on mobile and desktop. A paced subset also passed against the live site. [The status document](docs/IMPLEMENTATION_STATUS.md) and [the Run 07 report](docs/RUN_REPORTS/RUN_07.md) have the details.
+**Latest results, for `v1.1.0`:** 906 backend and 300 frontend tests passed. The browser suites passed 67 tests on the development stack and 81 on the production image, and 190 axe checks there had no findings. Lighthouse on the production image scored 100 for performance, accessibility, best practices and SEO, on mobile and desktop. A paced subset also passed against the live site. [The status document](docs/IMPLEMENTATION_STATUS.md) has the details.
 
 To regenerate the pictures, run `npm --prefix e2e ci` once, then `npm --prefix e2e run screenshots` and `npm --prefix e2e run demo:record`. The brand assets are rebuilt with `npm --prefix scripts/brand ci` and `npm --prefix scripts/brand run build` ([the brand guide](docs/BRAND.md)).
 
@@ -232,7 +232,7 @@ This is a demo. It has had no independent review. [The security document](docs/S
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Brand](docs/BRAND.md) · [Demo script](docs/DEMO.md) · [Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Security](docs/SECURITY.md) · [Evaluation](docs/EVALUATION.md) · [API](docs/API.md) · [Decision log](docs/ARCHITECTURE_DECISIONS.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Product contract](docs/PRODUCT_CONTRACT.md) · [Project context](docs/PROJECT_CONTEXT.md) · [Blueprint](docs/IMPLEMENTATION_BLUEPRINT.md)
+[Architecture](docs/ARCHITECTURE.md) · [Brand](docs/BRAND.md) · [Demo script](docs/DEMO.md) · [Deployment](docs/DEPLOYMENT.md) · [Runbook](docs/RUNBOOK.md) · [Security](docs/SECURITY.md) · [Evaluation](docs/EVALUATION.md) · [API](docs/API.md) · [Decision log](docs/ARCHITECTURE_DECISIONS.md) · [Status](docs/IMPLEMENTATION_STATUS.md) · [Product contract](docs/PRODUCT_CONTRACT.md) · [Project context](docs/PROJECT_CONTEXT.md)
 
 ## Credits and licenses
 

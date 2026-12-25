@@ -77,7 +77,10 @@ docker run --rm -v "${PWD}:/work" iknowserviceai:local python /work/deploy/neon/
 
 ## Deploying on Render
 
-The steps are in `docs/RUN_REPORTS/RUN_05.md`, under "What the owner must do in Render". In short: New, Blueprint, this repository, then paste `.env.render` using **Add from .env**.
+1. In Render, choose **New**, then **Blueprint**, and select this repository.
+2. Confirm that it shows the **free** plan and **Oregon**, and apply it. If it asks for `DATABASE_URL`, `JWT_SECRET` and `GEMINI_API_KEY`, use the values from `.env.render`, leaving the key empty.
+3. Open the service's **Environment** page, choose **Add from .env**, and paste the whole contents of the local `.env.render` file. **Do not commit or share that file.**
+4. Save, let it deploy, and wait for **Live**. If the address is not `https://iknowserviceai.onrender.com`, update `CORS_ALLOWED_ORIGINS`.
 
 ## Later deploys
 
